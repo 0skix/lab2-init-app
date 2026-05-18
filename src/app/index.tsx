@@ -1,9 +1,14 @@
-import { Text, View, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
+import { Stack } from "expo-router";
+import TodoList from "../components/todo-list";
+import BottomTabBar from "../components/bottom-tab-bar";
 
-export default function Index() {
+export default function TodoScreen() {
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Stack.Screen options={{ title: "Lista zadań" }} />
+      <TodoList />
+      <BottomTabBar />
     </View>
   );
 }
@@ -11,7 +16,6 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: "#F0EFFF",
   },
 });
