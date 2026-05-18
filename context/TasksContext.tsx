@@ -1,33 +1,33 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext } from "react";
 // TODO: zaimportuj useState z 'react' gdy będziesz dodawać logikę
 
 // Typ pojedynczego zadania
-export type Task = {
-  id: number;
+type Todo = {
+  id: string;
   text: string;
-  completed: boolean;
+  done: boolean;
 };
 
 // Typ wartości przekazywanej przez Context
 type TasksContextType = {
-  tasks: Task[];
+  tasks: Todo[];
   addTask: (text: string) => void;
-  deleteTask: (id: number) => void;
-  toggleTask: (id: number) => void;
+  deleteTask: (id: string) => void;
+  toggleTask: (id: string) => void;
 };
 
 const TasksContext = createContext<TasksContextType | null>(null);
 
 export function TasksProvider({ children }: { children: React.ReactNode }) {
   // TODO: dodaj stan listy zadań:
-  //   const [tasks, setTasks] = useState<Task[]>([]);
+  //   const [tasks, setTasks] = useState<Todo[]>([]);
 
   // TODO: dodaj funkcję addTask — tworzy nowe zadanie z Date.now() jako id
   //   i dodaje je do tablicy tasks przez setTasks
 
   // TODO: dodaj funkcję deleteTask — usuwa zadanie o podanym id przez filter
 
-  // TODO: dodaj funkcję toggleTask — odwraca pole completed zadania o podanym id przez map
+  // TODO: dodaj funkcję toggleTask — odwraca pole done zadania o podanym id przez map
 
   return (
     <TasksContext.Provider
@@ -42,7 +42,7 @@ export function TasksProvider({ children }: { children: React.ReactNode }) {
 export function useTasks(): TasksContextType {
   const context = useContext(TasksContext);
   if (!context) {
-    throw new Error('useTasks musi być użyty wewnątrz TasksProvider');
+    throw new Error("useTasks musi być użyty wewnątrz TasksProvider");
   }
   return context;
 }
