@@ -16,7 +16,12 @@ const TABS: Tab[] = [
     icon: "checkbox-outline",
     iconFocused: "checkbox",
   },
-  // TODO: Dodaj drugą zakładkę "O mnie" z ikoną "person-outline" (niefocused) i "person" (focused) --- IGNORE ---
+  {
+    route: "/about",
+    label: "O aplikacji",
+    icon: "information-circle-outline",
+    iconFocused: "information-circle",
+  },
 ];
 
 export default function BottomTabBar() {

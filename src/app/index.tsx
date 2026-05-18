@@ -1,14 +1,12 @@
-import { View, StyleSheet } from "react-native";
 import { Stack } from "expo-router";
+import { StyleSheet, View } from "react-native";
 import TodoList from "../components/todo-list";
-import BottomTabBar from "../components/bottom-tab-bar";
 
 export default function TodoScreen() {
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ title: "Lista zadań" }} />
       <TodoList />
-      <BottomTabBar />
     </View>
   );
 }
