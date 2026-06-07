@@ -1,46 +1,47 @@
+import { useState } from "react";
 import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from "react-native";
-
-// TODO: Zdefiniuj typ Todo z polami: id (string), text (string), done (boolean)
-type Todo = {
-  id: string;
-  text: string;
-  done: boolean;
-};
+import { useTasks } from "../../context/TasksContext";
 
 export default function TodoList() {
-  // TODO: Dodaj stan todos — tablica obiektów Todo, domyślnie pusta
+  const { todos, addTodo, deleteTodo, toggleTodo } = useTasks();
 
-  // TODO: Dodaj stan input — string przechowujący wartość pola tekstowego
+  const [input, setInput] = useState("");
 
-  // TODO: Zaimplementuj addTodo
-  // - pobierz przyciętą wartość z input
-  // - jeśli pusta, nic nie rób
-  // - dodaj nowy Todo do listy (id: Date.now().toString(), done: false)
-  // - wyczyść input
+  const handleAddTodo = () => {
+    const text = input.trim();
+    if (!text) return;
 
-  // TODO: Zaimplementuj toggleTodo(id: string)
-  // - przełącz pole done dla zadania o podanym id
+    addTodo(text);
+    setInput("");
+  };
 
-  // TODO: Zaimplementuj deleteTodo(id: string)
-  // - usuń z listy zadanie o podanym id
+  const completed = todos.filter((todo) => todo.done).length;
+  const isInputEmpty = input.trim().length === 0;
 
   return (
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      {/* TODO: Jeśli lista nie jest pusta, wyświetl pasek z licznikiem
-              np. "Ukończono: X / Y" — oblicz liczbę zadań z done === true */}
+      {todos.length > 0 && (
+        <View style={styles.statsBar}>
+          <Text style={styles.statsText}>
+            Ukończono: {completed} / {todos.length}
+          </Text>
+        </View>
+      )}
 
       <FlatList
-        data={[] as Todo[] /* TODO: przekaż tablicę todos */}
+        data={todos}
         keyExtractor={(item) => item.id}
         style={styles.list}
         contentContainerStyle={styles.listContent}
@@ -55,24 +56,44 @@ export default function TodoList() {
         }
         renderItem={({ item }) => (
           <View style={styles.todoItem}>
-            {/* TODO: Checkbox (TouchableOpacity) — naciśnięcie wywołuje toggleTodo(item.id)
-                    Wypełniony gdy item.done === true */}
+            <Pressable
+              style={[styles.checkbox, item.done && styles.checkboxDone]}
+              onPress={() => toggleTodo(item.id)}
+            >
+              {item.done && <Text style={styles.checkmark}>✓</Text>}
+            </Pressable>
 
-            {/* TODO: Tekst zadania (item.text)
-                    Styl przekreślenia gdy item.done === true */}
+            <Text style={[styles.todoText, item.done && styles.todoTextDone]}>
+              {item.text}
+            </Text>
 
-            {/* TODO: Przycisk "✕" usuwający zadanie — wywołuje deleteTodo(item.id) */}
+            <Pressable
+              style={styles.deleteButton}
+              onPress={() => deleteTodo(item.id)}
+            >
+              <Text style={styles.deleteButtonText}>✕</Text>
+            </Pressable>
           </View>
         )}
       />
 
       <View style={styles.inputRow}>
-        {/* TODO: TextInput
-                value={input}, onChangeText ustawia stan input
-                onSubmitEditing wywołuje addTodo, returnKeyType="done" */}
+        <TextInput
+          style={styles.input}
+          placeholder="Dodaj zadanie..."
+          value={input}
+          onChangeText={setInput}
+          onSubmitEditing={handleAddTodo}
+          returnKeyType="done"
+        />
 
-        {/* TODO: Przycisk "+" wywołujący addTodo
-                Wyszarz go gdy input jest pusty */}
+        <Pressable
+          style={[styles.addButton, isInputEmpty && styles.addButtonDisabled]}
+          onPress={handleAddTodo}
+          disabled={isInputEmpty}
+        >
+          <Text style={styles.addButtonText}>+</Text>
+        </Pressable>
       </View>
     </KeyboardAvoidingView>
   );
